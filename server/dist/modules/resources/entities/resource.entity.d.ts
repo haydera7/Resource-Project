@@ -1,0 +1,33 @@
+import { BaseEntity } from '../../../common/entities/base.entity';
+import { Department } from '../../academic/entities/department.entity';
+import { Faculty } from '../../academic/entities/faculty.entity';
+import { User } from '../../users/entities/user.entity';
+import { ConversionStatus, FileKind, ResourceStatus } from '../enums/resource.enums';
+import { Category } from './category.entity';
+export declare class Resource extends BaseEntity {
+    title: string;
+    description: string | null;
+    facultyId: string;
+    faculty: Faculty;
+    departmentId: string;
+    department: Department;
+    categoryId: string;
+    category: Category;
+    semester: number | null;
+    fileKind: FileKind;
+    originalStorageKey: string;
+    originalName: string;
+    originalMimeType: string;
+    originalSizeBytes: string;
+    viewStorageKey: string | null;
+    viewMimeType: string | null;
+    viewSizeBytes: string | null;
+    conversionStatus: ConversionStatus;
+    conversionError: string | null;
+    conversionAttempts: number;
+    uploaderId: string;
+    uploader: User;
+    status: ResourceStatus;
+    publishedAt: Date | null;
+    deletedAt: Date | null;
+}

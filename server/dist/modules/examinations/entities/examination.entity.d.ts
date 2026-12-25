@@ -1,0 +1,33 @@
+import { BaseEntity } from '../../../common/entities/base.entity';
+import { Course } from '../../academic/entities/course.entity';
+import { Department } from '../../academic/entities/department.entity';
+import { Faculty } from '../../academic/entities/faculty.entity';
+import { ConversionStatus, FileKind } from '../../resources/enums/resource.enums';
+import { User } from '../../users/entities/user.entity';
+import { ExaminationType } from '../enums/examination-type.enum';
+export declare class Examination extends BaseEntity {
+    title: string;
+    facultyId: string;
+    faculty: Faculty;
+    departmentId: string;
+    department: Department;
+    courseId: string;
+    course: Course;
+    year: number;
+    semester: number | null;
+    type: ExaminationType;
+    fileKind: FileKind;
+    originalStorageKey: string;
+    originalName: string;
+    originalMimeType: string;
+    originalSizeBytes: string;
+    viewStorageKey: string | null;
+    viewMimeType: string | null;
+    viewSizeBytes: string | null;
+    conversionStatus: ConversionStatus;
+    conversionError: string | null;
+    conversionAttempts: number;
+    uploaderId: string;
+    uploader: User;
+    deletedAt: Date | null;
+}

@@ -1,0 +1,37 @@
+import { BaseEntity } from '../../../common/entities/base.entity';
+import { type BankAccountSnapshot } from '../../bank-accounts/dto/bank-accounts.dto';
+import { BankAccount } from '../../bank-accounts/entities/bank-account.entity';
+import { Plan } from '../../plans/entities/plan.entity';
+import { Subscription } from '../../subscriptions/entities/subscription.entity';
+import { User } from '../../users/entities/user.entity';
+import { type PaymentFlag, type PaymentPlanSnapshot, PaymentStatus } from '../enums/payment.enums';
+import { PaymentEvent } from './payment-event.entity';
+import { PaymentVerification } from './payment-verification.entity';
+export declare class Payment extends BaseEntity {
+    studentId: string;
+    student: User;
+    planId: string;
+    plan: Plan;
+    bankAccountId: string;
+    bankAccount: BankAccount;
+    accountSnapshot: BankAccountSnapshot;
+    planSnapshot: PaymentPlanSnapshot;
+    expectedAmount: string;
+    currency: string;
+    institutionKey: string;
+    transactionReference: string | null;
+    normalizedReference: string | null;
+    receiptStorageKey: string | null;
+    receiptMimeType: string | null;
+    receiptSizeBytes: number | null;
+    receiptSha256: string | null;
+    status: PaymentStatus;
+    flags: PaymentFlag[];
+    idempotencyKey: string | null;
+    subscriptionId: string | null;
+    subscription: Subscription | null;
+    submittedAt: Date;
+    decidedAt: Date | null;
+    verification?: PaymentVerification | null;
+    events?: PaymentEvent[];
+}

@@ -1,0 +1,45 @@
+import { OnModuleInit } from '@nestjs/common';
+import { Repository } from 'typeorm';
+import { AuthenticatedUser } from '../../../common/interfaces/authenticated-user.interface';
+import { PaginatedResponse } from '../../../common/interfaces/paginated-response.interface';
+import { Course } from '../../academic/entities/course.entity';
+import { AcademicScopeService } from '../../academic/services/academic-scope.service';
+import { ConversionService } from '../../resources/services/conversion.service';
+import { FileValidationService } from '../../resources/services/file-validation.service';
+import { type StorageService } from '../../storage/interfaces/storage-service.interface';
+import { AdminExaminationResponse, CreateExaminationDto, ExamCourseSummary, ExaminationAccessUrlResponse, ExamYearSummary, ListAdminExaminationsQueryDto, ListStudentExaminationsQueryDto, StudentExaminationResponse, UpdateExaminationDto } from '../dto/examinations.dto';
+import { ExaminationAccess } from '../entities/examination-access.entity';
+import { Examination } from '../entities/examination.entity';
+import { type ExaminationAccessPolicy } from '../policies/examination-access.policy';
+export declare class ExaminationsService implements OnModuleInit {
+    private readonly examinationsRepository;
+    private readonly accessRepository;
+    private readonly coursesRepository;
+    private readonly scopeService;
+    private readonly fileValidation;
+    private readonly conversionService;
+    private readonly storageService;
+    private readonly accessPolicy;
+    private readonly logger;
+    constructor(examinationsRepository: Repository<Examination>, accessRepository: Repository<ExaminationAccess>, coursesRepository: Repository<Course>, scopeService: AcademicScopeService, fileValidation: FileValidationService, conversionService: ConversionService, storageService: StorageService, accessPolicy: ExaminationAccessPolicy);
+    onModuleInit(): void;
+    toAdminResponse(exam: Examination): AdminExaminationResponse;
+    toStudentResponse(exam: Examination): StudentExaminationResponse;
+    create(user: AuthenticatedUser, dto: CreateExaminationDto, file: Express.Multer.File): Promise<AdminExaminationResponse>;
+    findAllAdmin(user: AuthenticatedUser, query: ListAdminExaminationsQueryDto): Promise<PaginatedResponse<AdminExaminationResponse>>;
+    findOneAdmin(user: AuthenticatedUser, id: string): Promise<AdminExaminationResponse>;
+    update(user: AuthenticatedUser, id: string, dto: UpdateExaminationDto): Promise<AdminExaminationResponse>;
+    replaceFile(user: AuthenticatedUser, id: string, file: Express.Multer.File): Promise<AdminExaminationResponse>;
+    retryConversion(user: AuthenticatedUser, id: string): Promise<AdminExaminationResponse>;
+    getAdminPreviewUrl(user: AuthenticatedUser, id: string): Promise<ExaminationAccessUrlResponse>;
+    remove(user: AuthenticatedUser, id: string): Promise<{
+        message: string;
+    }>;
+    listStudentYears(student: AuthenticatedUser): Promise<ExamYearSummary[]>;
+    listStudentYearCourses(student: AuthenticatedUser, year: number): Promise<ExamCourseSummary[]>;
+    findAllStudent(student: AuthenticatedUser, query: ListStudentExaminationsQueryDto): Promise<PaginatedResponse<StudentExaminationResponse>>;
+    findOneStudent(student: AuthenticatedUser, id: string): Promise<StudentExaminationResponse>;
+    accessStudentExamination(student: AuthenticatedUser, id: string): Promise<ExaminationAccessUrlResponse>;
+    private findAdminExamOrFail;
+    private deleteStorageObjects;
+}
